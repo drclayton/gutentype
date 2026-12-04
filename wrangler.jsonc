@@ -1,0 +1,11 @@
+// Deploys the prerendered site in dist/ as a static-assets-only Worker.
+// Build first: npm run build && npm run build-static
+{
+  "name": "gutentype",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serves /practice from practice.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}
