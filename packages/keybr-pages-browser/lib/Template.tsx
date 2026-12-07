@@ -1,9 +1,9 @@
-import { GutentypeFooter, GutentypeNav } from "@gutentype/pages";
+import { GutentypeNav } from "@gutentype/pages";
 import { PortalContainer, Toaster } from "@keybr/widget";
 import { type ReactNode } from "react";
 import { ThemeSwitcher } from "./themes/ThemeSwitcher.tsx";
 
-// Gutentype: one layout for everyone (no ad slots, no premium variant), Gutentype's nav and footer, and data-gt
+// Gutentype: one layout for everyone (no ad slots, no premium variant), Gutentype's nav, and data-gt
 // hooks the Gutentype stylesheet stacks under 40rem (CONTRACTS § 7).
 export function Template({
   path,
@@ -22,7 +22,6 @@ export function Template({
       <nav data-gt="nav">
         <GutentypeNav currentPath={path} extra={<ThemeSwitcher />} />
       </nav>
-      <GutentypeFooter />
       <EnvName />
     </div>
   );

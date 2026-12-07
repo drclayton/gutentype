@@ -1,6 +1,5 @@
 import {
   activePackFromJson,
-  footerLinks,
   gitSha,
   homeLine,
   siteName,
@@ -23,8 +22,7 @@ import { favIcons, Metas } from "./meta.tsx";
 
 // Gutentype: no third-party scripts in the head (ISC-4). Every page is rendered to a static HTML file at build
 // time. A page may pass `body`, real content that the browser app replaces when it mounts. Every page also carries
-// the translation label and the footer as plain text, so the first paint and a crawler see them (ISC-30, ISC-32,
-// ISC-66).
+// the translation label as plain text, so the first paint and a crawler see it (ISC-30, ISC-66).
 export function Shell({
   page,
   body,
@@ -42,7 +40,6 @@ export function Shell({
             <LoadingProgress />
           </>
         )}
-        <GutentypeFooter />
       </Body>
     </Html>
   );
@@ -55,22 +52,6 @@ function GutentypeIntro({ path }: { readonly path: string }) {
     <p data-gt="intro">{homeLine(pack)}</p>
   ) : (
     <p data-gt="label">{translationLabel(pack)}</p>
-  );
-}
-
-function GutentypeFooter() {
-  const { settings } = usePageData();
-  return (
-    <footer data-gt="footer">
-      <span data-gt="label">
-        {translationLabel(activePackFromJson(settings))}
-      </span>
-      {footerLinks().map(({ label, href }) => (
-        <a key={label} href={href}>
-          {label}
-        </a>
-      ))}
-    </footer>
   );
 }
 

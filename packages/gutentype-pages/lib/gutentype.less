@@ -5,10 +5,7 @@
 
 [data-gt="layout"] {
   display: grid;
-  grid-template-areas:
-    "main nav"
-    "footer footer";
-  grid-template-rows: 1fr auto;
+  grid-template-areas: "main nav";
   grid-template-columns: minmax(0, 1fr) auto;
   min-block-size: 100vb;
 }
@@ -26,11 +23,7 @@
   padding-block: 1rem;
 }
 
-[data-gt="footer"] {
-  grid-area: footer;
-}
-
-/* Phones: one column, nav on top, footer last (CONTRACTS § 7). */
+/* Phones: one column, nav on top (CONTRACTS § 7). */
 @media (max-width: 40rem) {
   /* Keybr sizes the root font for desktops (8px under 1280px), which leaves verse text near 9px on a phone.
      Read and Gutentype's own pages go to 14px (ISC-72); :root outranks Keybr's html rule. Keybr's screens
@@ -43,9 +36,8 @@
   [data-gt="layout"] {
     grid-template-areas:
       "nav"
-      "main"
-      "footer";
-    grid-template-rows: auto 1fr auto;
+      "main";
+    grid-template-rows: auto 1fr;
     grid-template-columns: minmax(0, 1fr);
   }
 

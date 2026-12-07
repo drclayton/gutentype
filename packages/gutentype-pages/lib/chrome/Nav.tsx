@@ -6,7 +6,7 @@ import { NavLink } from "react-router";
 import * as styles from "./chrome.module.less";
 
 /**
- * The Gutentype nav, in place of Keybr's NavMenu: Learn, Read, then the Keybr pages that stay (profile, typing test,
+ * The Gutentype nav, in place of Keybr's NavMenu: Learn, Read, Translations, then the Keybr pages that stay (profile, typing test,
  * layouts, help).
  * The current page is bold, underlined and marked `aria-current`, never shown by color alone (ISC-5).
  */
@@ -28,6 +28,7 @@ export function GutentypeNav({
           Learn
         </Item>
         <Item to={GutentypePaths.read}>Read</Item>
+        <Item to={GutentypePaths.translations}>Translations</Item>
         <KeybrItem page={Pages.typingTest} />
         <KeybrItem page={Pages.layouts} />
         <KeybrItem page={Pages.profile} />

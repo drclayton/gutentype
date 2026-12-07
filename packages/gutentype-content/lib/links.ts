@@ -1,4 +1,4 @@
-/** Every Gutentype route, one list for the browser routes, the prerendered pages and the footer. */
+/** Every Gutentype route, one list for the browser routes, and the prerendered pages. */
 export const GutentypePaths = {
   home: "/",
   read: "/read",
@@ -17,19 +17,5 @@ export const readBookPath = (book: string) => `/read/${book}`;
 export const readChapterPath = (book: string, chapter: number) =>
   `/read/${book}/${chapter}`;
 
-export const repoUrl = "https://github.com/theNetworkChuck/gutentype";
-
 /** The deployed commit, defined at build time by the `@keybr/thirdparties` stub's webpack env. */
 export const gitSha: string = process.env.GIT_SHA || "dev";
-
-export const sourceUrl = (sha: string = gitSha) =>
-  sha === "dev" ? repoUrl : `${repoUrl}/tree/${sha}`;
-
-/** The footer on every page (ISC-32): label, then path or URL. */
-export const footerLinks = (sha: string = gitSha) =>
-  [
-    { label: "Source", href: sourceUrl(sha) },
-    { label: "Privacy", href: GutentypePaths.privacy },
-    { label: "Translations", href: GutentypePaths.translations },
-    { label: "Donate", href: GutentypePaths.donate },
-  ] as const;

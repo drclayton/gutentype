@@ -76,11 +76,11 @@ test("a chapter page carries its verses, nobody signed in, and the site's own UR
   isTrue(data.includes('"settings":null'));
 });
 
-test("Keybr's pages are the bare shell with the Gutentype footer", async () => {
+test("Keybr's pages are the bare shell, with no footer", async () => {
   const page = (await allPages()).find((p) => p.path === "/typing-test")!;
   const $ = load(render(page));
   equal($('[data-gt="page"]').length, 0);
-  equal($('[data-gt="footer"]').length, 1);
+  equal($("footer").length, 0);
   equal($("html").attr("lang"), "en");
   equal($("html").attr("data-color"), "system");
 });

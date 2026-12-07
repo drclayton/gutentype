@@ -1,6 +1,5 @@
 import "./gutentype.less";
 
-export * from "./chrome/Footer.tsx";
 export * from "./chrome/Nav.tsx";
 export * from "./home/helpers.ts";
 export * from "./home/Home.tsx";

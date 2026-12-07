@@ -1,7 +1,7 @@
 /*
  * Keybr's Shell.test.tsx, moved here because Gutentype rewrote Shell.tsx. Keybr's "the page carries Google and
  * Cloudflare scripts" assertion is inverted for ISC-4, plus the Gutentype parts of the shell: version meta, title,
- * translation label, footer links and the inline theme script.
+ * translation label, no footer, and the inline theme script.
  */
 import { test } from "node:test";
 import { Manifest, ManifestContext } from "@keybr/assets";
@@ -34,9 +34,9 @@ function render(pageData: PageData, path = Pages.practice) {
 
 function assertHtmlAttrs(html: string) {
   like(load(html)("html").attr(), {
-    "prefix": "og: http://ogp.me/ns#",
-    "lang": "en",
-    "dir": "ltr",
+    prefix: "og: http://ogp.me/ns#",
+    lang: "en",
+    dir: "ltr",
     "data-color": "system",
     "data-font": "open-sans",
   });
@@ -62,12 +62,8 @@ test("render", () => {
   equal($("nav").length, 0);
   equal($('meta[name="version"]').length, 1);
   isFalse(/keybr/i.test($("title").text()));
-  isTrue(
-    $('[data-gt="footer"]').text().includes("Berean Standard Bible (BSB)"),
-  );
-  for (const label of ["Source", "Privacy", "Translations", "Donate"]) {
-    equal($(`[data-gt="footer"] a:contains("${label}")`).length, 1, label);
-  }
+  isTrue($('[data-gt="intro"]').text().includes("Berean Standard Bible (BSB)"));
+  equal($("footer").length, 0);
 });
 
 test("the theme script applies the saved theme before the app loads", () => {
